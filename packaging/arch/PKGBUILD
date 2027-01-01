@@ -1,0 +1,15 @@
+# Maintainer: Mahdi Khaligh
+pkgname=teledrive
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Security-first personal storage on Telegram (encrypted, Arch/Linux first)"
+arch=('x86_64')
+url="https://github.com/khalighmahdi/teledrive"
+license=('MIT')
+depends=('fuse3' 'libsecret')
+makedepends=('rust' 'cargo')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP') # replaced with real checksum at release
+build() { cd "$pkgname-$pkgver"; cargo build --release --locked; }
+check() { cd "$pkgname-$pkgver"; cargo test --release --locked; }
+package() { cd "$pkgname-$pkgver"; install -Dm755 target/release/teledrive "$pkgdir/usr/bin/teledrive"; install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"; }

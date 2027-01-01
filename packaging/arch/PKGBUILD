@@ -1,15 +1,24 @@
 # Maintainer: Mahdi Khaligh
 pkgname=teledrive
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
-pkgdesc="Security-first personal storage on Telegram (encrypted, Arch/Linux first)"
+pkgdesc="Security-first encrypted personal storage on Telegram (Arch/Linux first)"
 arch=('x86_64')
 url="https://github.com/khalighmahdi/teledrive"
 license=('MIT')
-depends=('fuse3' 'libsecret')
-makedepends=('rust' 'cargo')
+depends=('fuse3')
+makedepends=('rust' 'cargo' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP') # replaced with real checksum at release
 build() { cd "$pkgname-$pkgver"; cargo build --release --locked; }
 check() { cd "$pkgname-$pkgver"; cargo test --release --locked; }
-package() { cd "$pkgname-$pkgver"; install -Dm755 target/release/teledrive "$pkgdir/usr/bin/teledrive"; install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"; }
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/teledrive "$pkgdir/usr/bin/teledrive"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 README-fa.md "$pkgdir/usr/share/doc/$pkgname/README-fa.md"
+  install -Dm644 packaging/desktop/teledrive.desktop "$pkgdir/usr/share/applications/teledrive.desktop"
+  install -Dm644 packaging/systemd/teledrive-sync.service "$pkgdir/usr/lib/systemd/user/teledrive-sync.service"
+  install -Dm644 packaging/systemd/teledrive-sync.timer "$pkgdir/usr/lib/systemd/user/teledrive-sync.timer"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

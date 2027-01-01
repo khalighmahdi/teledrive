@@ -1,10 +1,17 @@
 [package]
 name = "teledrive"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 license = "MIT"
 authors = ["Mahdi Khaligh"]
 description = "Security-first personal storage on Telegram (Linux/Arch first)"
+homepage = "https://github.com/khalighmahdi/teledrive"
+repository = "https://github.com/khalighmahdi/teledrive"
+
+[features]
+default = ["telegram", "fuse"]
+telegram = ["dep:grammers-client", "dep:grammers-tl-types", "dep:tokio"]
+fuse = ["dep:fuser", "dep:libc"]
 
 [dependencies]
 chacha20poly1305 = "0.10"
@@ -17,6 +24,12 @@ zeroize = "1"
 thiserror = "2"
 bip39 = "2"
 ml-kem = "0.2"
+rpassword = "7"
+grammers-client = { version = "0.7", optional = true }
+grammers-tl-types = { version = "0.7", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"], optional = true }
+fuser = { version = "0.14", optional = true }
+libc = { version = "0.2", optional = true }
 
 [profile.release]
 lto = true

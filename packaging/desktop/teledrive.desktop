@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TeleDrive
+Comment=Security-first encrypted storage on Telegram
+Exec=teledrive gui
+Icon=teledrive
+Terminal=true
+Categories=Network;FileTransfer;Utility;

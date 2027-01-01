@@ -1,1 +1,9 @@
-pub mod crypto; pub mod index; pub mod vault; pub mod recovery; pub mod pq;
+pub mod crypto;
+pub mod fusefs;
+pub mod gui;
+pub mod index;
+pub mod pq;
+pub mod recovery;
+pub mod store;
+pub mod telegram;
+pub mod vault;

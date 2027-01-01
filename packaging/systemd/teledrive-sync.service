@@ -1,0 +1,7 @@
+[Unit]
+Description=TeleDrive sync (encrypted storage on Telegram)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/teledrive sync
